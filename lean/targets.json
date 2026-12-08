@@ -9,5 +9,35 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-191301-E6EC-BKS135289467OverlapThreeProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\pi=(1,3,5,2,8,9,4,6,7)$. For each integer $j\\ge 1$, put $n_j=9+6(j-1)$ and let $A_j$ count the permutations $\\sigma$ of $\\{1,\\ldots,n_j\\}$ satisfying\n$$\n\\sigma_{6t+a}<\\sigma_{6t+b}\\quad\\Longleftrightarrow\\quad\\pi_a<\\pi_b\n\\qquad(0\\le t<j,\\ 1\\le a,b\\le9),\n$$\nfor integer indices $t,a,b$. These windows start at $1+6t$, so successive prescribed windows overlap in three positions. Extra occurrences of $\\pi$ at other starts are allowed.\n\nDo the following identities hold, with the recurrence required for every integer $j\\ge 3$?\n\n$$\nA_1=1,\\qquad A_2=30,\\qquad\nA_j=\\left(121\\binom{j-3}{0}+168\\binom{j-3}{1}+72\\binom{j-3}{2}\\right)A_{j-1}\n\\quad (j\\ge 3).\n$$",
+          "title": "The Overlap-Three Product Formula for the Permutation Pattern 135289467",
+          "value": "The formula gives exact counts for every number of prescribed occurrences of this pattern. It explains how the overlap constraints produce a quadratic factor in the binomial basis."
+        },
+        "zh": {
+          "statement": "设 $\\pi=(1,3,5,2,8,9,4,6,7)$。对每个整数 $j\\ge1$，令 $n_j=9+6(j-1)$，并以 $A_j$ 表示 $\\{1,\\ldots,n_j\\}$ 中所有满足下列条件的排列 $\\sigma$ 的数目：\n$$\n\\sigma_{6t+a}<\\sigma_{6t+b}\\quad\\Longleftrightarrow\\quad\\pi_a<\\pi_b\n\\qquad(0\\le t<j,\\ 1\\le a,b\\le9),\n$$\n其中 $t,a,b$ 都是整数。这些窗口从 $1+6t$ 开始，相邻的指定窗口重叠三个位置。允许 $\\pi$ 在其他起点额外出现。\n\n下列等式是否成立，其中递推式须对每个整数 $j\\ge3$ 成立？\n\n$$\nA_1=1,\\qquad A_2=30,\\qquad\nA_j=\\left(121\\binom{j-3}{0}+168\\binom{j-3}{1}+72\\binom{j-3}{2}\\right)A_{j-1}\n\\quad (j\\ge 3).\n$$",
+          "title": "排列模式 135289467 在重叠长度为 3 时的乘积公式",
+          "value": "该公式给出此模式在任意正整数个指定窗口下的精确排列数，并解释重叠约束如何产生以二项式系数为基底的二次因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Natasha Blitvić",
+          "Mohammed Slim Kammoun",
+          "Einar Steingrímsson"
+        ],
+        "locator": "arXiv:2610.29846v1, §7, item 10, p. 49, the example of 135289467 with overlap 3.",
+        "path": "README.md",
+        "prior_credit": "Blitvić, Kammoun and Steingrímsson introduced the prescribed packing count in Definition 2.6 and reported the fixed-pattern factors from enumeration data in §7 item 10. The two initial counts and the unbounded recurrence for this pattern are proved in TrureTuring at b89bb4cfce96ac716857dc8d6ff588befbf65ffd, declaration D5.S3.Combinatorics.Permutation.BlitvicKammounSteingrimsson135289467Product.result.",
+        "revision": "17f2551149aa32a97e19b713e2a4b83685d9bf20",
+        "sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850"
+      },
+      "state": "preparing",
+      "target_digest": "616e52b7a3ae7c136200e1eed73af8a2523ddd1e72cc9a7077c2dad46ae79adb"
+    }
+  }
 }
