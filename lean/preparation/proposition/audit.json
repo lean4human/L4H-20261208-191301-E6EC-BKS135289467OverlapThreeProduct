@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degrees at j=1 and j=2 are 9 and 15.",
+      "clause": "length-and-pattern",
+      "conclusion": "The same concrete pattern supplies every window.",
+      "definitions": "Subtract one from each rank and position. Fin (9 + (j - 1) * 6) has the displayed permutation degree.",
+      "dependencies": "Paper Definitions 2.1, 2.5 and 2.6.",
+      "hypotheses": "K=9, overlap m=3 and stride K−m=6.",
+      "nonvacuity": "At j=1 the pattern itself is a packing.",
+      "quantifiers": "The count is used at every positive integer j.",
+      "scope_and_credit": "The authors use this pattern and overlap in the example in §7 item 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first start is 1 and the last window ends at n_j. Equal offsets give false on both sides.",
+      "clause": "prescribed-comparisons",
+      "conclusion": "Each window is order-isomorphic to the paper's pattern.",
+      "definitions": "windowIndex is 6t+a in zero-based coordinates. Equiv.Perm represents actual bijections.",
+      "dependencies": "Paper Definition 2.2 and equation (2.1).",
+      "hypotheses": "The required starts are 1+6t for 0≤t<j.",
+      "nonvacuity": "The three shared positions of adjacent windows have the same internal order in each window.",
+      "quantifiers": "Every prescribed t and every pair of offsets a and b are quantified.",
+      "scope_and_credit": "This encodes the regular overlapping windows of the authors' Definition 2.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is over a finite subtype of the full symmetric group for every relevant j.",
+      "clause": "additional-occurrences",
+      "conclusion": "The count includes all permutations satisfying the prescribed comparisons.",
+      "definitions": "Packs imposes only the window starts indexed by Fin j.",
+      "dependencies": "Paper Definition 2.6 and Remark 2.7.",
+      "hypotheses": "Additional starts carry no avoidance hypothesis.",
+      "nonvacuity": "Adjacent window chains can be merged because their common positions have the same order.",
+      "quantifiers": "Each qualifying permutation contributes one element to the counted subtype.",
+      "scope_and_credit": "Uses the paper's explicit permission for additional occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts at 3, leaving both normalizations explicit.",
+      "clause": "initial-counts",
+      "conclusion": "At j=2 two chains share positions 7, 8 and 9. Their four gaps have chain lengths (3,0), (1,1), (0,1), and (2,4). The product of their shuffle counts is 30.",
+      "definitions": "Both equalities use the same count as the recurrence.",
+      "dependencies": "Paper Definitions 2.2 and 2.6, and the pinned TrureTuring result.",
+      "hypotheses": "The first window gives a total order.",
+      "nonvacuity": "Each shuffle is an actual compatible rank assignment.",
+      "quantifiers": "The two initial equalities are at j=1 and j=2.",
+      "scope_and_credit": "The initial values are consequences of the source packing definition. The item 10 paragraph displays the factors from j=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=3 the multiplier is 121 and A₃=3630. At j=4 the multiplier is 289.",
+      "clause": "polynomial-recurrence",
+      "conclusion": "Multiply the previous count by the printed factor with coefficients 121, 168 and 72.",
+      "definitions": "Nat.choose supplies the three binomial-basis terms.",
+      "dependencies": "Paper §7 item 10 and the fixed TrureTuring claim and result.",
+      "hypotheses": "The pattern and overlap stay fixed, and j−1 is within the positive domain.",
+      "nonvacuity": "Positive initial counts and positive multipliers give positive counts throughout the domain.",
+      "quantifiers": "Every natural j≥3, with no upper cutoff.",
+      "scope_and_credit": "Covers the particular example in the source paragraph. The wider observations about other product formulas and the two item 11 laws have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "946cd00e3141b07b06a96867916e2228537bacb8bc50ff0c740ffafe8e6dd866",
+  "repository": "lean4human/L4H-20261208-191301-E6EC-BKS135289467OverlapThreeProduct",
+  "reviewer_operation": "site-review-NdPMv4bV1sjzQZuPneSk6tfk0n83_KwDQSGZ_i9DZQc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 example gives the concrete overlap and all three coefficients in the factors from j=3. The original counting definition gives length, prescribed starts and strict order isomorphism. Remark 2.7 allows extra occurrences. The two base cases are derived using that same definition. The frozen manuscript and Lean state those clauses for exactly the fixed-pattern example.",
+  "source_digest": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850",
+  "target_id": "proposition"
+}
