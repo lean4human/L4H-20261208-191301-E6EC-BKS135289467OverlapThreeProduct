@@ -24,6 +24,30 @@
           "value": "该公式给出此模式在任意正整数个指定窗口下的精确排列数，并解释重叠约束如何产生以二项式系数为基底的二次因子。"
         }
       },
+      "review": {
+        "boundary_cases": "One window determines the entire length-nine permutation. At two windows the common three positions yield 30 valid orders. At j=3 only the zeroth binomial term contributes.",
+        "correspondence": {
+          "conclusion": "The counts start at 1 and 30 and obey the exact polynomial-factor recurrence from j=3 onward.",
+          "correspondence": "Subtracting one from the positions and ranks translates the paper's permutations to Equiv.Perm on Fin. The Nat.card subtype counts those satisfying all prescribed windows.",
+          "definitions": "Definitions 2.1 and 2.2 fix permutations and strict order isomorphism. Definition 2.6 and equation (2.1) fix the length and regularly prescribed starts. Remark 2.7 permits extra occurrences.",
+          "hypotheses": "The pattern is 135289467 with three-position overlaps. The count uses positive j and all pairwise comparisons in each prescribed window.",
+          "reviewer": "site-review-NdPMv4bV1sjzQZuPneSk6tfk0n83_KwDQSGZ_i9DZQc",
+          "scope": "This is the fixed example in item 10. The general observations on other sequences, Conjecture 7.1 and both laws for 14325 in item 11 lie outside its scope.",
+          "source_statement": "Blitvić, Kammoun and Steingrímsson, Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets, arXiv:2610.29846v1, §7 item 10, p. 49."
+        },
+        "dependencies": "The target uses Mathlib's Fin, permutation, Nat.card and Nat.choose. Its fixed proof uses TrureTuring b89bb4cfce96ac716857dc8d6ff588befbf65ffd, BlitvicKammounSteingrimsson135289467Product.result.",
+        "domains": "Natural j with j≥1 at all counted indices, Fin j for starts, Fin 9 for offsets and ranks, and permutations of Fin (9+(j−1)*6).",
+        "evidence": {
+          "audit_sha256": "1e9e987fbd6c712c70573b1476aa45f4b804d8e3fe794826bd488940184fb4b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "946cd00e3141b07b06a96867916e2228537bacb8bc50ff0c740ffafe8e6dd866"
+        },
+        "nonvacuity": "The first and last triples of the pattern are both increasing. A new window's chain can be merged with an existing total extension around the three shared positions, so packings exist for every positive j.",
+        "preparer": "site-publication-17f2551149aa32a97e19b713e2a4b83685d9bf20",
+        "reviewer": "site-review-NdPMv4bV1sjzQZuPneSk6tfk0n83_KwDQSGZ_i9DZQc",
+        "source_sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850",
+        "target_digest": "616e52b7a3ae7c136200e1eed73af8a2523ddd1e72cc9a7077c2dad46ae79adb"
+      },
       "source": {
         "authors": [
           "Natasha Blitvić",
@@ -36,7 +60,7 @@
         "revision": "17f2551149aa32a97e19b713e2a4b83685d9bf20",
         "sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "616e52b7a3ae7c136200e1eed73af8a2523ddd1e72cc9a7077c2dad46ae79adb"
     }
   }

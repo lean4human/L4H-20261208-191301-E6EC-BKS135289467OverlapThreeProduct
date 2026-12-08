@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\pi=(1,3,5,2,8,9,4,6,7)$. For each integer $j\\ge 1$, put $n_j=9+6(j-1)$",
+      "id": "length-and-pattern",
+      "lean_fragment": "def BKS135289467.pattern : Fin 9 → Fin 9 :=\n  ![0, 2, 4, 1, 7, 8, 3, 5, 6]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_{6t+a}<\\sigma_{6t+b}\\quad\\Longleftrightarrow\\quad\\pi_a<\\pi_b",
+      "id": "prescribed-comparisons",
+      "lean_fragment": "∀ t : Fin j, ∀ a b : Fin 9,\n    w (BKS135289467.windowIndex t a) < w (BKS135289467.windowIndex t b) ↔\n      BKS135289467.pattern a < BKS135289467.pattern b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extra occurrences of $\\pi$ at other starts are allowed.",
+      "id": "additional-occurrences",
+      "lean_fragment": "Nat.card {w : Equiv.Perm (Fin (9 + (j - 1) * 6)) // BKS135289467.Packs w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_1=1,\\qquad A_2=30,\\qquad",
+      "id": "initial-counts",
+      "lean_fragment": "BKS135289467.count 1 = 1 ∧ BKS135289467.count 2 = 30",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_j=\\left(121\\binom{j-3}{0}+168\\binom{j-3}{1}+72\\binom{j-3}{2}\\right)A_{j-1}",
+      "id": "polynomial-recurrence",
+      "lean_fragment": "∀ j : ℕ, 3 ≤ j →\n      BKS135289467.count j =\n        (121 * Nat.choose (j - 3) 0 + 168 * Nat.choose (j - 3) 1 +\n          72 * Nat.choose (j - 3) 2) * BKS135289467.count (j - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17f2551149aa32a97e19b713e2a4b83685d9bf20",
+  "reading": {
+    "en": {
+      "contribution": "The proposition tests the exact binomial-basis factor over every index from three for the cardinality of the prescribed permutation family, with both initial values.",
+      "credit": "Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson reported the example in arXiv:2610.29846v1. TrureTuring gives the proof for the fixed pattern.",
+      "motivation": "Section 7 item 10 reports the successive factors for the specified overlapping pattern from enumeration data.",
+      "statement": "Let $\\pi=(1,3,5,2,8,9,4,6,7)$. For each integer $j\\ge 1$, put $n_j=9+6(j-1)$ and let $A_j$ count the permutations $\\sigma$ of $\\{1,\\ldots,n_j\\}$ satisfying\n$$\n\\sigma_{6t+a}<\\sigma_{6t+b}\\quad\\Longleftrightarrow\\quad\\pi_a<\\pi_b\n\\qquad(0\\le t<j,\\ 1\\le a,b\\le9),\n$$\nfor integer indices $t,a,b$. These windows start at $1+6t$, so successive prescribed windows overlap in three positions. Extra occurrences of $\\pi$ at other starts are allowed.\n\nDo the following identities hold, with the recurrence required for every integer $j\\ge 3$?\n\n$$\nA_1=1,\\qquad A_2=30,\\qquad\nA_j=\\left(121\\binom{j-3}{0}+168\\binom{j-3}{1}+72\\binom{j-3}{2}\\right)A_{j-1}\n\\quad (j\\ge 3).\n$$",
+      "title": "The Overlap-Three Product Formula for the Permutation Pattern 135289467"
+    },
+    "zh": {
+      "contribution": "命题给出同一计数的两个初值，并检验论文以二项式系数表示的因子是否对每个 j≥3 都成立。",
+      "credit": "原例由 Natasha Blitvić、Mohammed Slim Kammoun 和 Einar Steingrímsson 在 arXiv:2610.29846v1 中提出。固定模式的全范围证明来自 TrureTuring。",
+      "motivation": "论文第 7 节第 10 项从枚举数据中给出了这个固定模式在重叠长度为 3 时的递推因子。",
+      "statement": "设 $\\pi=(1,3,5,2,8,9,4,6,7)$。对每个整数 $j\\ge1$，令 $n_j=9+6(j-1)$，并以 $A_j$ 表示 $\\{1,\\ldots,n_j\\}$ 中所有满足下列条件的排列 $\\sigma$ 的数目：\n$$\n\\sigma_{6t+a}<\\sigma_{6t+b}\\quad\\Longleftrightarrow\\quad\\pi_a<\\pi_b\n\\qquad(0\\le t<j,\\ 1\\le a,b\\le9),\n$$\n其中 $t,a,b$ 都是整数。这些窗口从 $1+6t$ 开始，相邻的指定窗口重叠三个位置。允许 $\\pi$ 在其他起点额外出现。\n\n下列等式是否成立，其中递推式须对每个整数 $j\\ge3$ 成立？\n\n$$\nA_1=1,\\qquad A_2=30,\\qquad\nA_j=\\left(121\\binom{j-3}{0}+168\\binom{j-3}{1}+72\\binom{j-3}{2}\\right)A_{j-1}\n\\quad (j\\ge 3).\n$$",
+      "title": "排列模式 135289467 在重叠长度为 3 时的乘积公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191301-E6EC-BKS135289467OverlapThreeProduct",
+  "review_scope": {
+    "boundary_cases": "One window determines the entire length-nine permutation. At two windows the common three positions yield 30 valid orders. At j=3 only the zeroth binomial term contributes.",
+    "correspondence": {
+      "conclusion": "The counts start at 1 and 30 and obey the exact polynomial-factor recurrence from j=3 onward.",
+      "correspondence": "Subtracting one from the positions and ranks translates the paper's permutations to Equiv.Perm on Fin. The Nat.card subtype counts those satisfying all prescribed windows.",
+      "definitions": "Definitions 2.1 and 2.2 fix permutations and strict order isomorphism. Definition 2.6 and equation (2.1) fix the length and regularly prescribed starts. Remark 2.7 permits extra occurrences.",
+      "hypotheses": "The pattern is 135289467 with three-position overlaps. The count uses positive j and all pairwise comparisons in each prescribed window.",
+      "reviewer": "site-review-NdPMv4bV1sjzQZuPneSk6tfk0n83_KwDQSGZ_i9DZQc",
+      "scope": "This is the fixed example in item 10. The general observations on other sequences, Conjecture 7.1 and both laws for 14325 in item 11 lie outside its scope.",
+      "source_statement": "Blitvić, Kammoun and Steingrímsson, Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets, arXiv:2610.29846v1, §7 item 10, p. 49."
+    },
+    "dependencies": "The target uses Mathlib's Fin, permutation, Nat.card and Nat.choose. Its fixed proof uses TrureTuring b89bb4cfce96ac716857dc8d6ff588befbf65ffd, BlitvicKammounSteingrimsson135289467Product.result.",
+    "domains": "Natural j with j≥1 at all counted indices, Fin j for starts, Fin 9 for offsets and ranks, and permutations of Fin (9+(j−1)*6).",
+    "nonvacuity": "The first and last triples of the pattern are both increasing. A new window's chain can be merged with an existing total extension around the three shared positions, so packings exist for every positive j.",
+    "preparer": "site-publication-17f2551149aa32a97e19b713e2a4b83685d9bf20",
+    "reviewer": "site-review-NdPMv4bV1sjzQZuPneSk6tfk0n83_KwDQSGZ_i9DZQc",
+    "source_sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850",
+    "target_digest": "616e52b7a3ae7c136200e1eed73af8a2523ddd1e72cc9a7077c2dad46ae79adb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Blitvić",
+      "Mohammed Slim Kammoun",
+      "Einar Steingrímsson"
+    ],
+    "locator": "arXiv:2610.29846v1, §7, item 10, p. 49, the example of 135289467 with overlap 3.",
+    "path": "README.md",
+    "prior_credit": "Blitvić, Kammoun and Steingrímsson introduced the prescribed packing count in Definition 2.6 and reported the fixed-pattern factors from enumeration data in §7 item 10. The two initial counts and the unbounded recurrence for this pattern are proved in TrureTuring at b89bb4cfce96ac716857dc8d6ff588befbf65ffd, declaration D5.S3.Combinatorics.Permutation.BlitvicKammounSteingrimsson135289467Product.result.",
+    "revision": "17f2551149aa32a97e19b713e2a4b83685d9bf20",
+    "sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850"
+  },
+  "source_digest": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850",
+  "sources": {
+    "README.md": {
+      "sha256": "7f96daf46329df785b3412dd56d6d12b197d47cc11b90e20b6f6f40e5dd3c850"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Tactic\n\n/-- The zero-based position of offset a in the t-th prescribed window. -/\ndef BKS135289467.windowIndex {j : ℕ} (t : Fin j) (a : Fin 9) :\n    Fin (9 + (j - 1) * 6) :=\n  ⟨t.val * 6 + a.val, by omega⟩\n\n/-- The ranks of 135289467, with one subtracted from each entry. -/\ndef BKS135289467.pattern : Fin 9 → Fin 9 :=\n  ![0, 2, 4, 1, 7, 8, 3, 5, 6]\n\n/-- A permutation with the prescribed windows. Every pair of offsets is compared. -/\ndef BKS135289467.Packs {j : ℕ}\n    (w : Equiv.Perm (Fin (9 + (j - 1) * 6))) : Prop :=\n  ∀ t : Fin j, ∀ a b : Fin 9,\n    w (BKS135289467.windowIndex t a) < w (BKS135289467.windowIndex t b) ↔\n      BKS135289467.pattern a < BKS135289467.pattern b\n\n/-- The cardinality of actual permutations satisfying the prescribed windows. -/\nnoncomputable def BKS135289467.count (j : ℕ) : ℕ :=\n  Nat.card {w : Equiv.Perm (Fin (9 + (j - 1) * 6)) // BKS135289467.Packs w}\n\n/-- Blitvić–Kammoun–Steingrímsson, §7 item 10, for the pattern 135289467. -/\ndef wishpool_target_prop : Prop :=\n  BKS135289467.count 1 = 1 ∧ BKS135289467.count 2 = 30 ∧\n    ∀ j : ℕ, 3 ≤ j →\n      BKS135289467.count j =\n        (121 * Nat.choose (j - 3) 0 + 168 * Nat.choose (j - 3) 1 +\n          72 * Nat.choose (j - 3) 2) * BKS135289467.count (j - 1)\n",
+    "state": "preparing",
+    "target_digest": "616e52b7a3ae7c136200e1eed73af8a2523ddd1e72cc9a7077c2dad46ae79adb"
+  },
+  "target_id": "proposition"
+}
